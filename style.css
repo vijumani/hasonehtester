@@ -95,7 +95,7 @@ select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://w
 .guide .eyebrow,#visit .eyebrow{color:var(--gold)}
 #visit{display:grid;grid-template-columns:1.3fr 1fr .75fr;gap:4vw;padding:6vw 0;line-height:1.75}
 address{font-style:normal}
-.line,footer small a{text-decoration:underline;text-underline-offset:4px}
+.line{text-decoration:underline;text-underline-offset:4px}
 #visit .line{display:inline-block;margin-top:9px}
 footer{color:#fffaf2;background:var(--wine)}
 footer .wrap,footer .wrap div{display:flex;align-items:center;gap:25px;justify-content:space-between;flex-wrap:wrap}
@@ -238,7 +238,6 @@ header{background:#fffdf9;color:var(--wine)}
 .about p{max-width:64ch;line-height:1.75;margin-bottom:16px}
 .about .line{color:var(--wine)}
 footer .wrap{justify-content:center;gap:30px 5vw}
-footer .wrap small:not(.logo small){width:100%;text-align:center}
 footer .wrap div{justify-content:center}
 #consent{position:fixed;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);width:min(94%,1030px);display:flex;align-items:center;gap:24px;background:#fffdf9;box-shadow:0 4px 40px #26151721;border:1px solid #dfd1c0;padding:16px 22px;border-radius:4px}
 #consent p{font-size:.9rem;line-height:1.55}

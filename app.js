@@ -139,7 +139,7 @@ function product(p){
  panel('Perfume details',`<div class="detail"><img src="${src(p)}" alt="${p.brand} ${p.name}"></div>
  <div class="between"><span class="brand">${p.brand}</span>${saveBtn(p)}</div><h3>${p.name}</h3>
  <div class="sub">${p.type} · ${p.ml} ml · ${p.gender}</div>
- <span class="price">${currency(p.price)} <small><a class="line" target="_blank" rel="noopener" href="${p.source}">Reference price</a></small></span>
+ <span class="price">${currency(p.price)} <small>Indicative price</small></span>
  <p class="note">Ask Hasoneh for the current price and availability.</p>
  ${fragrance(p)}
  <button class="btn" data-add="${p.id}">${icon('bag')}${bag.includes(p.id)?'View enquiry bag':'Add to enquiry bag'}</button>
@@ -210,7 +210,7 @@ function privacy(){
  <h3>Enquiries</h3>
  <p>Preparing a message creates a draft on your device. If you send it or call, the shop may receive your phone number, the message and any details you share to respond to your enquiry. Your phone or messaging provider handles transmission. This website does not take payments or collect card details.</p>
  <h3>External links</h3>
- <p>Maps, product references and fragrance sources open on other websites. Their own privacy practices apply when you follow those links.</p>
+ <p>Maps and fragrance sources open on other websites. Their own privacy practices apply when you follow those links.</p>
  <h3>Contact us</h3>
  <p>For privacy questions or to request access, correction or deletion of your enquiry details, call <a href="tel:+971553315783" class="line">+971 55 331 5783</a> or visit Hasoneh Perfumes, Sikkat Al Khail Road, Al Buteen, Deira, Dubai.</p></div>`);
 }

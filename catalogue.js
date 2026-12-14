@@ -12,8 +12,7 @@ const perfumes = [
     "notes": "Cinnamon, Dates, Praline, Vanilla",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 93.15,
-    "source": "https://samawa.ae/products/lattafa-khamrah-perfume-for-unisex-edp-100ml"
+    "price": 93.15
   },
   {
     "id": 7,
@@ -27,8 +26,7 @@ const perfumes = [
     "notes": "Bergamot, Pepper, Ambroxan",
     "ml": 60,
     "type": "Eau de Toilette",
-    "price": 500.0,
-    "source": "https://samawa.ae/products/christian-dior-sauvage-for-men-eau-de-toilette-60ml"
+    "price": 500.0
   },
   {
     "id": 15,
@@ -42,8 +40,7 @@ const perfumes = [
     "notes": "Orchid, Tangerine, Vanilla, Musk",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 87.5,
-    "source": "https://samawa.ae/products/lattafa-yara-perfume-for-women-edp-100ml"
+    "price": 87.5
   },
   {
     "id": 21,
@@ -57,8 +54,7 @@ const perfumes = [
     "notes": "Bergamot, Honey, Cinnamon, Tobacco",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 581.25,
-    "source": "https://samawa.ae/products/xerjoff-1861-naxos-perfume-for-men-and-women-edp-100ml"
+    "price": 581.25
   },
   {
     "id": 19,
@@ -72,8 +68,7 @@ const perfumes = [
     "notes": "Vanilla, Amber, Jasmine, Benzoin",
     "ml": 100,
     "type": "Eau de Parfum Intense",
-    "price": 457.0,
-    "source": "https://samawa.ae/products/valentino-donna-born-in-roma-intense-perfume-for-women-edp-intense-100ml"
+    "price": 457.0
   },
   {
     "id": 16,
@@ -87,8 +82,7 @@ const perfumes = [
     "notes": "Bergamot, Pink pepper, Vetiver, Patchouli",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 203.55,
-    "source": "https://samawa.ae/products/mont-blanc-explorer-perfume-for-men-edp-100ml"
+    "price": 203.55
   },
   {
     "id": 9,
@@ -101,8 +95,7 @@ const perfumes = [
     "notes": "Mango, Lemon, Ginger, Rhubarb",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 118.0,
-    "source": "https://samawa.ae/products/french-avenue-vulcan-feu-perfumes-for-unisex-edp-100ml"
+    "price": 118.0
   },
   {
     "id": 12,
@@ -116,8 +109,7 @@ const perfumes = [
     "notes": "Saffron, Lavender, Nutmeg, Oud",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 93.75,
-    "source": "https://samawa.ae/products/lattafa-badee-al-oud-oud-for-glory-for-unisex-edp-100ml"
+    "price": 93.75
   },
   {
     "id": 8,
@@ -131,8 +123,7 @@ const perfumes = [
     "notes": "Mandarin, Bergamot, Rose, Jasmine",
     "ml": 90,
     "type": "Eau de Parfum",
-    "price": 768.0,
-    "source": "https://samawa.ae/products/dior-joy-perfume-for-women-edp-90ml"
+    "price": 768.0
   },
   {
     "id": 0,
@@ -146,8 +137,7 @@ const perfumes = [
     "notes": "Apple, Cinnamon, Vanilla, Tonka bean",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 86.49,
-    "source": "https://samawa.ae/products/afnan-9pm-edp-100ml"
+    "price": 86.49
   },
   {
     "id": 1,
@@ -160,8 +150,7 @@ const perfumes = [
     "notes": "Lychee, Rose, Peony, Musk",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 120.0,
-    "source": "https://samawa.ae/products/amazing-creation-ameerat-dubai-edp-for-women-100ml"
+    "price": 120.0
   },
   {
     "id": 17,
@@ -175,8 +164,7 @@ const perfumes = [
     "notes": "Pineapple, Bergamot, Lime, Cedarwood",
     "ml": 100,
     "type": "Extrait de Parfum",
-    "price": 788.0,
-    "source": "https://samawa.ae/products/nishane-hacivat-x-perfume-for-unisex-extrait-de-parfum-100ml"
+    "price": 788.0
   },
   {
     "id": 14,
@@ -190,8 +178,7 @@ const perfumes = [
     "notes": "Cardamom, Praline, Coffee, Vanilla",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 112.5,
-    "source": "https://samawa.ae/products/lattafa-khamrah-qahwa-edp-for-unisex-100ml"
+    "price": 112.5
   },
   {
     "id": 3,
@@ -205,8 +192,7 @@ const perfumes = [
     "notes": "Grapefruit, Peach, Rose, Jasmine",
     "ml": 105,
     "type": "Eau de Parfum",
-    "price": 91.0,
-    "source": "https://samawa.ae/products/armaf-club-de-nuit-perfume-for-women-edp-105ml-1"
+    "price": 91.0
   },
   {
     "id": 20,
@@ -220,8 +206,7 @@ const perfumes = [
     "notes": "Lavender, Black pepper, Tobacco, Vanilla",
     "ml": 90,
     "type": "Eau de Parfum",
-    "price": 209.0,
-    "source": "https://samawa.ae/products/viktor-rolf-spicebomb-extreme-90-ml-edp-spray"
+    "price": 209.0
   },
   {
     "id": 2,
@@ -234,8 +219,7 @@ const perfumes = [
     "notes": "Mint, Blue sage, Patchouli, Ambroxan",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 75.0,
-    "source": "https://samawa.ae/products/amazing-creation-ice-blaze-perfume-for-men-edp-100ml"
+    "price": 75.0
   },
   {
     "id": 10,
@@ -249,8 +233,7 @@ const perfumes = [
     "notes": "Lavender, Vanilla, Iris, Sandalwood",
     "ml": 100,
     "type": "Eau de Parfum Intense",
-    "price": 463.0,
-    "source": "https://samawa.ae/products/guerlain-mon-guerlain-perfume-for-women-edp-intense-100-ml"
+    "price": 463.0
   },
   {
     "id": 11,
@@ -264,8 +247,7 @@ const perfumes = [
     "notes": "Black pepper, Pineapple, Tobacco, Coffee",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 87.5,
-    "source": "https://samawa.ae/products/lattafa-asad-perfume-for-unisex-edp-100ml"
+    "price": 87.5
   },
   {
     "id": 4,
@@ -279,8 +261,7 @@ const perfumes = [
     "notes": "Bergamot, Pink pepper, Lavender, Vetiver",
     "ml": 105,
     "type": "Eau de Parfum",
-    "price": 116.0,
-    "source": "https://samawa.ae/products/armaf-club-de-nuit-urban-elixir-perfume-for-men-edp-105ml"
+    "price": 116.0
   },
   {
     "id": 5,
@@ -294,8 +275,7 @@ const perfumes = [
     "notes": "Jasmine, Woods, Musk, Oud",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 48.5,
-    "source": "https://samawa.ae/products/asdaaf-ameerat-al-arab-perfume-for-red-edp-100ml"
+    "price": 48.5
   },
   {
     "id": 6,
@@ -309,8 +289,7 @@ const perfumes = [
     "notes": "Black pepper, Cinnamon, Leather, Cedar",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 98.0,
-    "source": "https://samawa.ae/products/bentley-for-men-intense-edp-100ml"
+    "price": 98.0
   },
   {
     "id": 18,
@@ -324,7 +303,6 @@ const perfumes = [
     "notes": "Citrus, Spices, Woods, Amber",
     "ml": 100,
     "type": "Eau de Parfum",
-    "price": 119.0,
-    "source": "https://samawa.ae/products/rayhaan-premium-c-terra-edp-for-men-oriental-spicy-100ml"
+    "price": 119.0
   }
 ];
