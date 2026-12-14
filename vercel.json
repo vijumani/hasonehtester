@@ -16,5 +16,5 @@
       ]
     }
   ],
-  "buildCommand": "unzip -oq Hasoneh-Perfumes-Vercel.zip -d dist -x README.md vercel.json && test -s dist/index.html"
+  "buildCommand": "unzip -oq Hasoneh-Perfumes-Vercel.zip 'assets/*' 'products/*' -d dist && cp index.html mark.svg style.css catalogue.js profiles.js app.js dist/"
 }
