@@ -1,0 +1,20 @@
+{
+  "framework": null,
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ],
+  "buildCommand": "unzip -oq Hasoneh-Perfumes-Vercel.zip -d dist -x README.md vercel.json && test -s dist/index.html"
+}
