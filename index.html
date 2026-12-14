@@ -24,8 +24,6 @@
 <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3q.8 9 8 10-7.2 1-8 9-1-8-8-9 7-1 8-10ZM19 1v7m-3.5-3.5h7"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
 <symbol id="seal" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.3 3.6 8.6 8 11 4.4-2.4 8-5.7 8-11V5z"/><path d="m8 11 2.8 2.8 5.5-5.5"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="2.5" d="M8 6v12M16 6v12"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
 </svg>
 <header>
 <div class="ribbon"><div class="wrap"><a href="#visit">Deira, Dubai</a><button class="assurance" data-do="authenticity"><svg><use href="#seal"/></svg>Authenticity guaranteed</button><a href="#about">About Hasoneh</a></div></div>
@@ -34,40 +32,62 @@
 <button class="search" data-do="search" aria-label="Search perfumes"><svg><use href="#search"/></svg><span>Search perfumes, brands, notes</span></button></div>
 <a class="logo" href="#home">HASONEH<small>PERFUMES</small></a>
 <div class="actions">
-<a class="location" href="#visit"><svg><use href="#pin"/></svg>Visit Store</a>
+<a class="location" href="#visit"><svg><use href="#pin"/></svg>Visit store</a>
 <button data-do="wishlist" aria-label="Wishlist"><svg><use href="#heart"/></svg><small id="wcount"></small></button>
 <button data-do="bag" aria-label="Enquiry bag"><svg><use href="#bag"/></svg><small id="bcount"></small></button>
 </div>
 </div>
 <nav aria-label="Main">
-<button data-shop="" class="navAll">All Perfumes</button>
+<button data-shop="" class="navAll">All perfumes</button>
 <button data-shop="Women">Women</button><button data-shop="Men">Men</button><button data-shop="Unisex">Unisex</button>
 <button data-do="brands">Brands<svg class="down"><use href="#chev"/></svg></button>
-<a href="#families">Scent Families</a>
-<button data-do="quiz" class="gold"><svg><use href="#spark"/></svg>Scent Finder</button>
+<a href="#families">Scent families</a>
+<button data-do="quiz" class="gold"><svg><use href="#spark"/></svg>Scent finder</button>
 </nav>
 </header>
 <main>
 <section class="hero" aria-label="Fragrance highlights" aria-roledescription="carousel">
 <div class="track">
-<article class="frame" style="--shade:#301809">
-<img class="banner" src="assets/amber-banner.webp" draggable="false" fetchpriority="high" alt="">
-<div class="copy"><div class="eyebrow">Hasoneh Perfumes Dubai</div>
-<h1>Discover your<br><em>signature scent</em></h1>
-<button class="btn light" data-shop="">Explore perfumes</button></div>
-</article>
-<article class="frame" style="--shade:#2d050e" inert aria-hidden="true">
-<img class="banner" src="assets/rose-banner.webp" draggable="false" alt="">
-<div class="copy"><div class="eyebrow">The floral edit</div><h2>Rose, jasmine<br><em>and peony</em></h2>
+<article class="frame" style="--shade:#3b101c;--art:url('assets/floral.webp')" aria-label="Floral" >
+<img class="banner" src="assets/floral.webp" draggable="false" fetchpriority="high" alt="">
+<div class="copy"><div class="eyebrow">The floral edit</div>
+<h1>Rose, jasmine<br><em>and peony</em></h1>
 <button class="btn light" data-shop="Floral">Explore floral scents</button></div>
 </article>
-<article class="frame" style="--shade:#111a07" inert aria-hidden="true">
-<img class="banner" src="assets/green-banner.webp" draggable="false" alt="">
-<div class="copy"><div class="eyebrow">The fresh edit</div><h2>A splash<br><em>of citrus</em></h2>
+<article class="frame" style="--shade:#22160f;--art:url('assets/woody.webp')" aria-label="Woody" inert aria-hidden="true">
+<img class="banner" src="assets/woody.webp" draggable="false" decoding="async" alt="">
+<div class="copy"><div class="eyebrow">The woody edit</div>
+<h2>Cedar, oud<br><em>and vetiver</em></h2>
+<button class="btn light" data-shop="Woody">Explore woody scents</button></div>
+</article>
+<article class="frame" style="--shade:#12230f;--art:url('assets/fresh.webp')" aria-label="Fresh" inert aria-hidden="true">
+<img class="banner" src="assets/fresh.webp" draggable="false" decoding="async" alt="">
+<div class="copy"><div class="eyebrow">The citrus edit</div>
+<h2>Bergamot, lime<br><em>and mandarin</em></h2>
 <button class="btn light" data-shop="Fresh">Explore fresh scents</button></div>
-</article></div>
-<div class="dots"><button data-slide="0" aria-label="Signature scents" aria-current="true"></button><button data-slide="1" aria-label="Floral scents"></button><button data-slide="2" aria-label="Fresh scents"></button></div>
-<div class="pager"><button class="motion" data-do="motion" aria-label="Pause slides"><svg><use href="#pause"/></svg></button><button data-do="prev" aria-label="Previous slide"><svg><use href="#chev"/></svg></button><button data-do="next" aria-label="Next slide"><svg><use href="#chev"/></svg></button></div>
+</article>
+<article class="frame" style="--shade:#371306;--art:url('assets/amber.webp')" aria-label="Amber" inert aria-hidden="true">
+<img class="banner" src="assets/amber.webp" draggable="false" decoding="async" alt="">
+<div class="copy"><div class="eyebrow">The amber edit</div>
+<h2>Amber, myrrh<br><em>and benzoin</em></h2>
+<button class="btn light" data-shop="Amber">Explore amber scents</button></div>
+</article>
+<article class="frame" style="--shade:#360e08;--art:url('assets/spicy.webp')" aria-label="Spicy" inert aria-hidden="true">
+<img class="banner" src="assets/spicy.webp" draggable="false" decoding="async" alt="">
+<div class="copy"><div class="eyebrow">The spicy edit</div>
+<h2>Pepper, ginger<br><em>and cinnamon</em></h2>
+<button class="btn light" data-shop="Spicy">Explore spicy scents</button></div>
+</article>
+<article class="frame" style="--shade:#362011;--art:url('assets/gourmand.webp')" aria-label="Gourmand" inert aria-hidden="true">
+<img class="banner" src="assets/gourmand.webp" draggable="false" decoding="async" alt="">
+<div class="copy"><div class="eyebrow">The gourmand edit</div>
+<h2>Praline, coffee<br><em>and vanilla</em></h2>
+<button class="btn light" data-shop="Gourmand">Explore gourmand scents</button></div>
+</article>
+</div>
+<div class="dots"><button data-slide="0" aria-label="Show floral scents" aria-current="true"></button><button data-slide="1" aria-label="Show woody scents" aria-current="false"></button><button data-slide="2" aria-label="Show fresh scents" aria-current="false"></button><button data-slide="3" aria-label="Show amber scents" aria-current="false"></button><button data-slide="4" aria-label="Show spicy scents" aria-current="false"></button><button data-slide="5" aria-label="Show gourmand scents" aria-current="false"></button></div>
+<div class="timing" aria-hidden="true"></div>
+<div class="pager"><button data-do="prev" aria-label="Previous slide"><svg><use href="#chev"/></svg></button><button data-do="next" aria-label="Next slide"><svg><use href="#chev"/></svg></button></div>
 </section>
 <section class="wrap families" id="families">
 <h2>Explore by scent family</h2>
@@ -75,7 +95,7 @@
 </section>
 <section class="wrap collection" id="catalogue">
 <div class="catTitle"><h2>Perfume catalogue</h2><button class="assurance" data-do="authenticity"><svg><use href="#seal"/></svg>Authenticity guaranteed</button></div>
-<p class="note">Reference prices from Samawa. Ask Hasoneh for current prices and availability.</p>
+<p class="note">Prices are indicative. Contact the shop for today’s price and availability.</p>
 <div class="filters"><select id="audience" aria-label="Perfumes for"><option value="">All perfumes</option><option>Women</option><option>Men</option><option>Unisex</option></select>
 <select id="brand" aria-label="Brand"><option value="">All brands</option></select>
 <select id="family" aria-label="Scent family"><option value="">All scents</option></select>
@@ -103,10 +123,10 @@
 </main>
 <footer><div class="wrap"><a class="logo" href="#home">HASONEH<small>PERFUMES</small></a>
 <div><button data-shop="">All perfumes</button><a href="#families">Scent families</a><button data-do="wishlist">Wishlist</button><a href="#about">About us</a><a href="#visit">Contact</a><button data-do="privacy">Privacy policy</button><button data-do="cookies">Cookie settings</button></div>
-<small>Reference catalogue and product images from <a href="https://samawa.ae/" target="_blank" rel="noopener">Samawa</a></small></div></footer>
+<small>Reference prices and product photos from <a href="https://samawa.ae/" target="_blank" rel="noopener">Samawa</a></small></div></footer>
 <aside id="consent" hidden aria-label="Cookie preferences">
-<p><strong>Cookies &amp; preferences</strong> We use a cookie to remember your choice. Allow device storage to keep your wishlist and bag between visits. <button class="line" data-do="privacy">Privacy policy</button></p>
-<div><button class="btn outline" data-choice="essential">Essential only</button><button class="btn" data-choice="remember">Allow storage</button></div></aside>
+<p><strong>Cookies &amp; preferences</strong> We remember your choice with a cookie. Accept to save your wishlist and bag between visits. <a class="line" href="#privacy" data-do="privacy">Privacy policy</a></p>
+<div><button class="btn outline" data-choice="essential">Decline</button><button class="btn" data-choice="remember">Accept</button></div></aside>
 <dialog aria-labelledby="title"><div class="head"><button id="back" aria-label="Back"><svg><use href="#chev"/></svg></button><h2 id="title"></h2><button aria-label="Close" data-do="close"><svg><use href="#close"/></svg></button></div><div id="body"></div></dialog>
 <div id="toast" role="status"></div>
 </body></html>

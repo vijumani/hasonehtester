@@ -35,51 +35,60 @@ function shop(filter){
 changes.forEach(el=>el.onchange=()=>{limit=8;render()});
 $('#more').onclick=()=>{limit+=8;render()};
 render();counts();
-const hero=$('.hero'), frames=[...hero.querySelectorAll('.frame')], motion=$('.motion');
+const hero=$('.hero'), frames=[...hero.querySelectorAll('.frame')], dots=[...hero.querySelectorAll('[data-slide]')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=reduced.matches, autoTimer, drag=null, busy=false;
+const wrap=i=>(i%frames.length+frames.length)%frames.length;
+let autoTimer,drag=null,busy=false,queued=null;
+function place(frame,x){
+ frame.style.transform='translate3d('+x+'%,0,0)';
+}
 function positionSlides(offset=0){
  frames.forEach((frame,i)=>{
-  const pos=(i-slide+4)%3-1;
-  frame.style.transform='translate3d('+ (pos*100+offset) +'%,0,0)';
+  const pos=i===slide?0:i===wrap(slide-1)?-1:i===wrap(slide+1)?1:null;
+  frame.style.visibility=pos===null?'hidden':'visible';
+  if(pos!==null)place(frame,pos*100+offset);
   frame.inert=pos!==0;
   frame.setAttribute('aria-hidden',String(pos!==0));
  });
- hero.querySelectorAll('[data-slide]').forEach((el,i)=>el.setAttribute('aria-current',String(i===slide)));
+ dots.forEach((el,i)=>el.setAttribute('aria-current',String(i===slide)));
 }
 function schedule(){
  clearTimeout(autoTimer);
- if(paused||drag||document.hidden||modal.open||hero.matches(':focus-within')&&document.activeElement.matches(':focus-visible'))return;
- autoTimer=setTimeout(()=>rotate(slide+1),6500);
+ hero.classList.remove('progressing');
+ if(reduced.matches||busy||drag||document.hidden||modal.open||hero.querySelector(':focus-visible'))return;
+ void hero.offsetWidth;
+ hero.classList.add('progressing');
+ autoTimer=setTimeout(()=>rotate(slide+1),4200);
 }
-function rotate(i){
- if(busy||drag)return;
- const next=(i+3)%3, dir=(next-slide+3)%3===1?1:next===slide?0:-1;
+function rotate(i,offset=0){
+ if(drag)return;
+ if(busy){queued=i;return}
+ const next=wrap(i),distance=wrap(next-slide);
+ const dir=distance===0?0:distance<=frames.length/2?1:-1;
+ busy=true;clearTimeout(autoTimer);hero.classList.remove('progressing');
  const finish=()=>{
   slide=next;
-  frames.forEach(el=>{el.style.transition='none';el.style.visibility=''});
-  positionSlides();busy=false;schedule();
+  positionSlides();
+  busy=false;
+  if(queued!==null){const target=queued;queued=null;rotate(target)}
+  else schedule();
  };
- clearTimeout(autoTimer);
- if(reduced.matches)return finish();
- busy=true;
- frames.forEach((el,k)=>{
-   const pos=(k-slide+4)%3-1;
-   if(dir&&pos===-dir)el.style.visibility='hidden';
-   el.style.transition='transform 520ms cubic-bezier(.22,.7,.21,1)';
+ if(reduced.matches||(!offset&&!dir)){finish();return}
+ const previous=frames[slide],incoming=frames[next];
+ const moved=dir?[previous,incoming]:[previous,frames[wrap(slide-Math.sign(offset))]];
+ frames.forEach(frame=>{frame.style.visibility=moved.includes(frame)?'visible':'hidden'});
+ const animations=moved.map((frame,k)=>{
+  const dest=dir?(k?0:-dir*100):(k?-Math.sign(offset)*100:0);
+  const initial=dir?(k?dir*100:0)+offset:dest+offset;
+  place(frame,dest);
+  return frame.animate([{transform:'translate3d('+initial+'%,0,0)'},{transform:'translate3d('+dest+'%,0,0)'}],{duration:dir?650:250,easing:'cubic-bezier(.22,.7,.21,1)'});
  });
- positionSlides(-dir*100);
- setTimeout(finish,535);
-}
-function playback(){
- motion.setAttribute('aria-label',paused?'Play slides':'Pause slides');
- motion.innerHTML=icon(paused?'play':'pause');
- schedule();
+ Promise.allSettled(animations.map(a=>a.finished)).then(finish);
 }
 hero.addEventListener('pointerdown',e=>{
  if(busy||drag||!e.isPrimary||e.button!==0||e.target.closest('button,a'))return;
  drag={x:e.clientX,y:e.clientY,id:e.pointerId,delta:0};
- hero.setPointerCapture(e.pointerId);hero.classList.add('dragging');clearTimeout(autoTimer);
+ hero.setPointerCapture(e.pointerId);hero.classList.add('dragging');schedule();
 });
 hero.addEventListener('pointermove',e=>{
  if(!drag||drag.id!==e.pointerId)return;
@@ -93,7 +102,7 @@ function release(e){
  const delta=drag.delta;
  drag=null;hero.classList.remove('dragging');
  const move=e.type==='pointerup'&&Math.abs(delta)>=Math.min(12,5200/hero.clientWidth);
- rotate(slide-(move?Math.sign(delta):0));
+ rotate(slide-(move?Math.sign(delta):0),delta);
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])hero.addEventListener(event,release);
 hero.addEventListener('focusin',schedule);
@@ -108,11 +117,11 @@ hero.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',schedule);
 modal.addEventListener('close',schedule);
-reduced.addEventListener('change',()=>{paused=reduced.matches;playback()});
-positionSlides();playback();
+reduced.addEventListener('change',schedule);
+positionSlides();schedule();
 const stack=[];
 function panel(title,content){
- if(!modal.open){stack.length=0;modal.showModal();clearTimeout(autoTimer)}else stack.push({title:$('#title').textContent,nodes:Array.from(body.childNodes),scroll:modal.scrollTop});
+ if(!modal.open){stack.length=0;modal.showModal();schedule()}else stack.push({title:$('#title').textContent,nodes:Array.from(body.childNodes),scroll:modal.scrollTop});
  $('#title').textContent=title;body.innerHTML=content;$('#back').hidden=!stack.length;modal.scrollTop=0;
  $('.head [data-do=close]').focus({preventScroll:true});
 }
@@ -125,12 +134,12 @@ $('#back').onclick=()=>{
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()};
 const row=(p,remove='')=>`<div class="row"><button data-product="${p.id}"><img src="${src(p)}" alt=""><span>${p.brand} · ${p.name}<small>${p.ml} ml · ${currency(p.price)}</small></span></button>${remove?`<button class="remove" aria-label="Remove ${p.name}" data-${remove}="${p.id}">${icon('close')}</button>`:''}</div>`;
 const choice=(label,attr,value)=>`<button class="choice" data-${attr}="${value}">${label}${icon('chev')}</button>`;
-const hint='<p class="note">Prices are from Samawa’s catalogue. Contact Hasoneh to confirm price and availability.</p>';
+const hint='<p class="note">Prices are indicative. Please confirm availability and pricing with the shop.</p>';
 function product(p){
  panel('Perfume details',`<div class="detail"><img src="${src(p)}" alt="${p.brand} ${p.name}"></div>
  <div class="between"><span class="brand">${p.brand}</span>${saveBtn(p)}</div><h3>${p.name}</h3>
  <div class="sub">${p.type} · ${p.ml} ml · ${p.gender}</div>
- <span class="price">${currency(p.price)} <small>at <a class="line" target="_blank" rel="noopener" href="${p.source}">Samawa</a></small></span>
+ <span class="price">${currency(p.price)} <small><a class="line" target="_blank" rel="noopener" href="${p.source}">Reference price</a></small></span>
  <p class="note">Ask Hasoneh for the current price and availability.</p>
  ${fragrance(p)}
  <button class="btn" data-add="${p.id}">${icon('bag')}${bag.includes(p.id)?'View enquiry bag':'Add to enquiry bag'}</button>
@@ -139,8 +148,8 @@ function product(p){
 function saved(type){
  const isBag=type==='bag',list=isBag?bag:wishlist;
  body.innerHTML=list.length?list.map(id=>row(find(id),isBag?'remove':'save')).join('')+hint+
- (isBag?'<button class="btn" data-do="contact">Prepare Enquiry</button>':'<button class="btn" data-do="addall">Add All to Enquiry Bag</button>'):
- `<h3>${isBag?'Your enquiry bag is empty':'Your wishlist is empty'}</h3><p>${isBag?'Add perfumes to ask the store about several scents at once.':'Tap the heart on any perfume to keep it here.'}</p><button class="btn" data-shop="">Explore Perfumes</button>`;
+ (isBag?'<button class="btn" data-do="contact">Prepare enquiry</button>':'<button class="btn" data-do="addall">Add all to enquiry bag</button>'):
+ `<h3>${isBag?'Your enquiry bag is empty':'Your wishlist is empty'}</h3><p>${isBag?'Add perfumes to ask the store about several scents at once.':'Tap the heart on any perfume to keep it here.'}</p><button class="btn" data-shop="">Explore perfumes</button>`;
 }
 function contact(list){
  panel('Enquire with Hasoneh',`<p>Call the Deira store or open a draft in your messaging app. You can edit the message before sending.</p><a class="btn" href="tel:+971553315783">Call +971 55 331 5783</a><br><br>
@@ -176,11 +185,11 @@ function quiz(answers=[]){
 }
 function preferences(){
  panel('Cookie settings',`<p>We use a first-party cookie to remember your selection for 180 days. This site uses no advertising or analytics cookies.</p>
- <p>With optional storage, your wishlist and enquiry bag stay on this device between visits. Essential only removes saved lists from this browser and keeps your current selections until you leave or refresh.</p>
- <p>Current choice · ${choiceMode==='remember'?'Allow storage':choiceMode==='essential'?'Essential only':'No choice yet'}</p>
- <button class="btn" data-choice="remember">Allow storage</button>
- <button class="btn outline" data-choice="essential">Essential only</button>
- <button class="line" data-do="privacy">Privacy policy</button>`);
+ <p>Accept to keep your wishlist and enquiry bag on this device between visits. Decline to remove saved lists and keep your selections only until you leave or refresh this page.</p>
+ <p>Current choice · ${choiceMode==='remember'?'Accept':choiceMode==='essential'?'Decline':'No choice yet'}</p>
+ <button class="btn" data-choice="remember">Accept</button>
+ <button class="btn outline" data-choice="essential">Decline</button>
+ <a class="line" href="#privacy" data-do="privacy">Privacy policy</a>`);
 }
 function chooseMode(mode){
  choiceMode=mode;
@@ -196,7 +205,7 @@ function privacy(){
  <h3>Browsing the catalogue</h3>
  <p>Searches, filters and scent finder answers run in your browser. We do not send them to an analytics or advertising service. Our hosting provider, <a class="line" href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener">Vercel</a>, may process your IP address and request details to deliver and protect the website.</p>
  <h3>Cookies and device storage</h3>
- <p>The hp_choice cookie records your storage preference for 180 days. If you allow storage, we save perfume IDs in your browser under hp-wishlist and hp-bag until you remove them, clear your browser data or switch to essential only. Without permission, your lists last for this page visit.</p>
+ <p>The hp_choice cookie records your storage preference for 180 days. If you allow storage, we save perfume IDs in your browser under hp-wishlist and hp-bag until you remove them, clear your browser data or choose Decline. Without permission, your lists last for this page visit.</p>
  <button data-do="cookies" class="line">Manage cookie settings</button>
  <h3>Enquiries</h3>
  <p>Preparing a message creates a draft on your device. If you send it or call, the shop may receive your phone number, the message and any details you share to respond to your enquiry. Your phone or messaging provider handles transmission. This website does not take payments or collect card details.</p>
@@ -223,11 +232,11 @@ function fragrance(p){
  <small>Profile references · <a class="line" href="${f.url}" target="_blank" rel="noopener">${source}</a>${extra?` · <a class="line" href="${extra[1]}" target="_blank" rel="noopener">${extra[0]}</a>`:''}</small></section>`;
 }
 const actions={
- cookies:preferences,privacy,authenticity:guarantee,motion:()=>{paused=!paused;playback()},
+ cookies:preferences,privacy,authenticity:guarantee,
  close:()=>modal.close(),prev:()=>rotate(slide-1),next:()=>rotate(slide+1),search,
  wishlist:()=>{panel('Wishlist','');saved('wishlist')},bag:()=>{panel('Enquiry bag','');saved('bag')},
  brands:()=>panel('Browse brands',brands.map(b=>choice(b,'shop',b)).join('')),
- menu:()=>panel('Menu',$('nav').innerHTML.replace('class="gold"','')+'<a href="#about">About us</a><a href="#visit">Visit Store</a>'),
+ menu:()=>panel('Menu',$('nav').innerHTML.replace('class="gold"','')+'<a href="#about">About us</a><a href="#visit">Visit store</a>'),
  quiz:()=>quiz(),restart:()=>{modal.close();quiz()},
  addall:()=>{bag=[...new Set([...bag,...wishlist])];counts();actions.bag()},
  contact:()=>contact(bag.map(find)),
@@ -236,7 +245,8 @@ const actions={
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
  const d=b.dataset;
- if(b.matches('dialog a[href^="#"]'))modal.close();
+ if(d.do==='privacy')e.preventDefault();
+ else if(b.matches('dialog a[href^="#"]'))modal.close();
  if('choice'in d)chooseMode(d.choice);
  else if('do'in d)actions[d.do]();
  else if('shop'in d)shop(d.shop);
